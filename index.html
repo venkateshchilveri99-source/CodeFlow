@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeTutor AI: understand any code</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;700&family=Anek+Latin:wght@400;500;700;800&family=Anek+Tamil&family=Anek+Telugu&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b class="brand">CodeTutor AI</b>
+  <nav><button id="historyBtn">History</button></nav>
+</header>
+<main>
+  <h1>Any code, explained in your language.</h1>
+  <p class="sub">Paste it, pick a language, and read a plain explanation.</p>
+  <div class="grid">
+    <section class="panel">
+      <div class="controls">
+        <label>Code language<input id="codeLang" list="langs" placeholder="Auto detect"></label>
+        <label>Explain in<select id="outLang">
+          <option>English</option><option value="Hindi">हिन्दी (Hindi)</option><option value="Marathi">मराठी (Marathi)</option><option value="Hinglish (Hindi in Roman letters)">Hinglish</option><option value="Telugu">తెలుగు (Telugu)</option><option value="Tamil">தமிழ் (Tamil)</option><option>Bengali</option><option>Gujarati</option><option>Kannada</option><option>Spanish</option><option>French</option><option>German</option>
+        </select></label>
+      </div>
+      <datalist id="langs"><option>Python<option>JavaScript<option>TypeScript<option>Java<option>C<option>C++<option>C#<option>Go<option>Rust<option>PHP<option>Ruby<option>Swift<option>Kotlin<option>Dart<option>R<option>SQL<option>HTML<option>CSS<option>Bash<option>MATLAB<option>Scala<option>Perl<option>Lua<option>Assembly</datalist>
+      <textarea id="code" spellcheck="false" aria-label="Your code" placeholder="Paste your code here"></textarea>
+      <div class="actions"><button id="run" class="primary">Explain code</button><button id="sample">Try a sample</button><button id="clear">Clear</button></div>
+      <small>Ctrl or ⌘ + Enter also works. Your code is sent to Google Gemini when you explain it.</small>
+    </section>
+    <section class="panel">
+      <div class="result-head"><h2>Explanation</h2><button id="copy">Copy</button></div>
+      <p id="status" role="status"></p>
+      <article id="result"><p class="empty">You will see what the code does, what each line means, and what it prints.</p></article>
+    </section>
+  </div>
+</main>
+<dialog id="historyDlg">
+  <h2>History</h2><div id="historyList"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
